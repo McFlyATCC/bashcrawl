@@ -10,6 +10,101 @@ You do not need to know the terminal before you start. Read carefully, try comma
 - The Bashcrawl folder from your instructor, camp leader, or the project download.
 - About 30 to 60 minutes for your first run.
 
+## Set Up on a Linux Host
+
+Use these steps when you are working on a Linux computer, a camp lab machine, a cloud server, or a Linux host you connect to with SSH.
+
+1. Open a terminal.
+
+   If you are connecting to a remote Linux host, your instructor may give you an SSH command like this:
+
+   ```sh
+   ssh camper@server-name
+   ```
+
+   Use the username and server name your instructor gives you.
+
+2. Check whether Git is installed:
+
+   ```sh
+   git --version
+   ```
+
+   If you see a version number, Git is ready.
+
+3. If Git is not installed, install it with the command for your Linux system.
+
+   Debian or Ubuntu:
+
+   ```sh
+   sudo apt update
+   sudo apt install -y git
+   ```
+
+   Fedora:
+
+   ```sh
+   sudo dnf install -y git
+   ```
+
+   RHEL, CentOS, Rocky Linux, or AlmaLinux:
+
+   ```sh
+   sudo yum install -y git
+   ```
+
+   If you do not have `sudo` access, ask your instructor or system administrator to install Git.
+
+4. Create a camp workspace:
+
+   ```sh
+   mkdir -p ~/camp
+   cd ~/camp
+   ```
+
+5. Pull down the Bashcrawl repo from GitHub:
+
+   ```sh
+   git clone https://github.com/McFlyATCC/bashcrawl.git
+   ```
+
+6. Move into the game entrance:
+
+   ```sh
+   cd bashcrawl/entrance
+   ```
+
+7. Start the game:
+
+   ```sh
+   cat scroll
+   ```
+
+8. Read the scroll and follow its clues.
+
+### Update the Game Later
+
+If your instructor says the game has been updated, go back to the repo folder and pull the latest version:
+
+```sh
+cd ~/camp/bashcrawl
+git pull
+cd entrance
+cat scroll
+```
+
+### Fresh Start on Linux
+
+If you want to restart from a clean copy, remove the old folder and clone it again:
+
+```sh
+cd ~/camp
+rm -rf bashcrawl
+git clone https://github.com/McFlyATCC/bashcrawl.git
+cd bashcrawl/entrance
+cat scroll
+```
+
 ## Start on Your Computer
 
 1. Open your terminal app.
