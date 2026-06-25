@@ -75,11 +75,14 @@ The doors slide open, with nothing but darkness beyond.
 
 EOF
     echo "DOWN" > .direction
-    ln -sf .satellite door && \
-        sleep 10 && \
-        echo "The doors slide closed." && \
-        rm door &> /dev/null && \
-    echo "DOWN" > .direction &
+    if ln -sfn .satellite door; then
+        (
+            sleep 10
+            echo "The doors slide closed."
+            rm -f door
+            echo "DOWN" > .direction
+        ) &
+    fi
     echo
 else
     cat << EOF
@@ -92,15 +95,18 @@ EOF
     countdown
     echo
     echo
-    echo "UP" > .direction &
+    echo "UP" > .direction
     cat << EOF
 The doors slide open, with nothing but darkness beyond.
 
 EOF
-    ln -sf .. door && \
-        sleep 10 && \
-        echo "The doors slide closed." && \
-        rm door &> /dev/null &
+    if ln -sfn .. door; then
+        (
+            sleep 10
+            echo "The doors slide closed."
+            rm -f door
+        ) &
+    fi
     echo
 fi
 #
@@ -504,4 +510,3 @@ fi
 # If you're not seeing the * after
 # this file name, you're probably
 # forgetting to use ls -F
-

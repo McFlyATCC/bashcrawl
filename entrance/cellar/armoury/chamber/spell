@@ -13,7 +13,13 @@
 # We're happy to provide hints.
 #
 
-if ! [ -L portal ]; then
+if [ -d ../../../chapel/courtyard/aviary/hall ]; then
+    PORTAL_TARGET=../../../chapel/courtyard/aviary/hall
+else
+    PORTAL_TARGET=../../../.chapel/courtyard/aviary/hall
+fi
+
+if ! [ -L portal ] || ! [ -d portal ]; then
     cat << EOF
 Runes, the language of the ancient mystics that once ruled
 this land, are inscribed upon the western wall.
@@ -35,7 +41,7 @@ In Bash, a symbolic link (symlink) is a *shortcut* to
 another file or directory.  Create one from this room to the
 adjacent one:
 
-ln -fs ../../../chapel/courtyard/aviary/hall portal
+ln -sfn $PORTAL_TARGET portal
 
 EOF
     else
@@ -376,4 +382,3 @@ fi
 # Try this:
 #
 # ./spell
-

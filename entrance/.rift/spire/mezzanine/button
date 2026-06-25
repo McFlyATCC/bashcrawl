@@ -24,10 +24,13 @@ read RESP
 if [ "$RESP" = "y" -o "$RESP" = "Y" ]; then
     echo "The doors slide open, revealing a small chamber."
     echo "UP" > .elevator/.direction
-    ln -sf .elevator door &> /dev/null && \
-        sleep 10 && \
-        echo "The doors slide closed." && \
-        unlink door &
+    if ln -sfn .elevator door &> /dev/null; then
+        (
+            sleep 10
+            echo "The doors slide closed."
+            rm -f door
+        ) &
+    fi
     echo
 fi
 #
@@ -431,4 +434,3 @@ fi
 # If you're not seeing the * after
 # this file name, you're probably
 # forgetting to use ls -F
-
