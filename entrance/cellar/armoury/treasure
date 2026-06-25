@@ -34,6 +34,7 @@ EOF
     mv ../../.chapel ../../chapel 2>/dev/null
     mv ../../.vault ../../vault 2>/dev/null
     mv ../../.scrap ../../scrap 2>/dev/null
+    mv ../../.scriptorium ../../scriptorium 2>/dev/null
 else
     echo "This treasure has already been taken."
 fi
@@ -321,4 +322,3 @@ fi
 # Hmm, that didn't work!
 #
 # Maybe the scroll can provide a clue.
-

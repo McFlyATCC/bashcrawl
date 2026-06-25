@@ -1,0 +1,17 @@
+You step into the catalog.
+
+Every shelf contains a different copy of the same disaster.  The
+Archivist has changed some records, duplicated others, and buried
+one useful word in the clutter.
+
+Try these commands:
+
+grep -i weakness ledger
+sort ledger
+sort ledger | uniq
+grep -i silence ledger | wc -l
+
+When you know the word that weakens the Archivist, go to the seal:
+
+cd ../seal
+cat scroll

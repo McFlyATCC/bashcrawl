@@ -1,0 +1,15 @@
+The air changes as you enter the Scriptorium.
+
+Tall shelves lean over narrow aisles.  Paper scraps cover the
+floor.  Ink stains form strange constellations across the stone.
+
+This place does not guard treasure with locks.  It guards treasure
+with records.
+
+Look around with:
+
+ls -F
+
+Read the index when you are ready:
+
+cat index

@@ -1,0 +1,21 @@
+The seal chamber is quiet.
+
+A ward lies on a low table.  It has the right shape, but no power
+runs through it yet.
+
+Inspect it:
+
+ls -l ward
+
+If the ward is not executable, give it power:
+
+chmod +x ward
+
+Then invoke it:
+
+./ward
+
+After the ward answers, continue to the stacks:
+
+cd ../stacks
+cat scroll

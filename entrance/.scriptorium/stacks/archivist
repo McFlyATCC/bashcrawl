@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+
+if [ -f .archivist-defeated ]; then
+    cat << EOF
+The Archivist has already been defeated.
+
+The shelves are still now.
+
+EOF
+    exit 0
+fi
+
+if ! [ -f ../.warded ]; then
+    cat << EOF
+The Archivist turns a page, and the sound fills your mind.
+
+You cannot focus long enough to fight.  Something in this place
+must be made ready before you challenge it.
+
+EOF
+    exit 1
+fi
+
+if ! grep --quiet --only-matching sword <<< "$I"; then
+    cat << EOF
+The Archivist studies your empty hands.
+
+You need a weapon before you can make this challenge.
+
+EOF
+    exit 1
+fi
+
+cat << EOF
+The Archivist raises one ink-black hand.
+
+"Speak the word that breaks my catalog."
+
+EOF
+
+printf "Weakness:  "
+read WEAKNESS
+
+if [ "$WEAKNESS" = "silence" ] || [ "$WEAKNESS" = "Silence" ]; then
+    cat << EOF
+
+The stacks fall silent.
+
+Your sword cuts through the mask of labels.  The Archivist collapses
+into a storm of loose pages.
+
+EOF
+    touch .archivist-defeated
+    cat << 'EOF' > archive-medal
+#!/usr/bin/env bash
+if ! grep --quiet --only-matching archive-medal <<< "$I"; then
+    cat << eof
+You have found the archive-medal.
+
+Add it to your inventory:
+
+export I=archive-medal,\$I
+
+eof
+else
+    echo "This reward has already been taken."
+fi
+EOF
+    chmod +x archive-medal
+else
+    cat << EOF
+
+The Archivist laughs in a voice like tearing paper.
+
+That word has no power here.  Return to the catalog and search the
+ledger again.
+
+EOF
+    if [ -n "${HP+x}" ]; then
+        let HP=HP-5
+        export HP
+        cat << EOF
+You take 5 points damage.
+
+Check your HP:
+
+echo \$HP
+
+EOF
+    fi
+    exit 1
+fi

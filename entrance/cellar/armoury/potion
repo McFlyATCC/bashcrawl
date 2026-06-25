@@ -61,6 +61,7 @@ EOF
 mv ../../.chapel ../../chapel 2>/dev/null
 mv ../../.vault ../../vault 2>/dev/null
 mv ../../.scrap ../../scrap 2>/dev/null
+mv ../../.scriptorium ../../scriptorium 2>/dev/null
 fi
 
 
@@ -343,4 +344,3 @@ fi
 # Try this:
 #
 # ./potion
-

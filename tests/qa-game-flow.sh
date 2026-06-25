@@ -97,8 +97,43 @@ test_display_door_is_available_when_script_returns() {
     [ -x button ] || fail "lower elevator door did not lead to the mezzanine"
 }
 
+test_scriptorium_optional_boss_flow() {
+    copy_game
+
+    cd "$WORK/bashcrawl/entrance"
+    [ -d .scriptorium ] || fail "hidden Scriptorium branch is missing"
+    [ ! -e scriptorium ] || fail "Scriptorium should start hidden"
+
+    cd cellar
+    export I=
+    ./treasure > "$WORK/cellar-treasure.out"
+
+    cd "$WORK/bashcrawl/entrance"
+    [ -d scriptorium ] || fail "Scriptorium was not revealed with the other hidden branches"
+
+    cd scriptorium/catalog
+    grep -i silence ledger > "$WORK/silence-lines.out"
+    sort ledger | uniq > "$WORK/unique-ledger.out"
+    [ "$(wc -l < "$WORK/silence-lines.out" | tr -d ' ')" -ge 1 ] || fail "ledger did not include the boss weakness clue"
+    grep -qi "silence" "$WORK/unique-ledger.out" || fail "filter commands did not expose the weakness"
+
+    cd ../seal
+    [ ! -x ward ] || fail "ward should start non-executable"
+    chmod +x ward
+    ./ward > "$WORK/ward.out"
+    [ -f ../.warded ] || fail "ward did not mark the Scriptorium as warded"
+
+    cd ../stacks
+    export I=sword,amulet,
+    export HP=20
+    printf 'silence\n' | ./archivist > "$WORK/archivist.out"
+    [ -f .archivist-defeated ] || fail "Archivist boss was not defeated"
+    [ -x archive-medal ] || fail "Archivist did not create the reward script"
+}
+
 test_portal_command_resolves_before_chapel_reveal
 test_button_door_is_available_when_script_returns
 test_display_door_is_available_when_script_returns
+test_scriptorium_optional_boss_flow
 
 echo "qa-game-flow ok"

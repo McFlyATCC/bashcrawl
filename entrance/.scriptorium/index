@@ -1,0 +1,17 @@
+The Scriptorium is divided into three chambers:
+
+catalog/
+  A room of records.  The same names and warnings appear again and
+  again.  Useful spells here include grep, sort, uniq, and wc.
+
+seal/
+  A room with an unfinished ward.  You may need to inspect file
+  permissions before it can be used.
+
+stacks/
+  The Archivist waits among the shelves.
+
+Suggested path:
+
+cd catalog
+cat scroll

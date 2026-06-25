@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+cat << EOF
+You press your hands against the ward.
+
+The symbol drinks in the quiet of the Scriptorium.  For a moment,
+every page stops rustling.
+
+The Archivist can now be challenged.
+
+EOF
+
+touch ../.warded
